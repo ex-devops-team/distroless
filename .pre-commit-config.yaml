@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: agent-workflow-projections
+        name: check OpenSpec workflow projections
+        entry: python3 scripts/sync_agent_workflows.py --check
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: agent-workflow-regressions
+        name: test OpenSpec projection ownership and drift
+        entry: python3 -m unittest discover -s tests -p test_agent_workflows.py
+        language: system
+        pass_filenames: false
+        always_run: true

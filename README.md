@@ -111,3 +111,42 @@ Makefile
 scripts/{benchmark.py,grype_breakdown.py,render_benchmark_report.py,regenerate_cve_breakdown.py}
 reports/
 ```
+
+## OpenSpec workflows для agents и Cursor
+
+Полный вручную сопровождаемый текст каждого workflow находится только в
+`.agents/skills/openspec-*/SKILL.md`: apply, archive, explore, propose, sync и update.
+Их имена, frontmatter и инструкции сохранены. Остальные точки входа генерируются:
+
+- `.cursor/skills/openspec-*/SKILL.md` — полные копии для совместимости клиентов;
+- `.cursor/commands/opsx-*.md` — legacy slash commands с обязательной ссылкой на canonical skill;
+- `.agents/skills/source-command-opsx-*/SKILL.md` — такие же ссылки для ранее мигрированных команд.
+
+Существующие `/opsx-apply`, `/opsx-archive`, `/opsx-explore`, `/opsx-propose`,
+`/opsx-sync`, `/opsx-update` и `source-command-opsx-*` сохраняют имена и пути.
+Wrapper передаёт аргументы, выбранный change/store и context snapshots в тот же
+workflow в текущем разговоре. При недоступном canonical файле он останавливается.
+Старые command-specific примеры вывода заменены ссылкой на актуальные примеры
+canonical workflow; отдельного редактируемого command contract больше нет.
+
+После правки canonical skill:
+
+```sh
+make agent-workflows
+make check-agent-workflows
+```
+
+Generator изменяет только 18 известных проекций. `--check` ничего не записывает
+и завершается ошибкой при drift, missing entry, лишней legacy-команде, ошибочном
+canonical name или symlink path. CI и repository pre-commit hooks выполняют эту проверку и regression tests.
+После `openspec update` сначала проверьте изменения canonical skills, затем
+перегенерируйте проекции; не принимайте автоматически перезаписанные wrappers
+как новый authoritative source. Benchmark/product OpenSpec artifacts генератор
+не меняет; `make` по умолчанию по-прежнему запускает benchmark.
+
+Discovery зависит от клиента. [Документация Cursor](https://cursor.com/docs/skills)
+описывает `.agents/skills` и `.cursor/skills`; layout следует
+[Agent Skills specification](https://agentskills.io/specification).
+Мы сохраняем обе проекции с проверкой синхронности, а не полагаемся на одинаковое
+обнаружение layouts всеми версиями клиентов. Это не гарантия discovery в любом
+клиенте, поддерживающем формат: native acceptance требуется отдельно.
