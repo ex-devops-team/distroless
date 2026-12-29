@@ -1,0 +1,114 @@
+{
+  "source": "https://github.com/ex-devops-team/distroless",
+  "namespace": "ex-devops-team",
+  "publish_platforms": "linux/amd64",
+  "default_images": [
+    "go-baseline",
+    "go-distroless",
+    "java-baseline",
+    "java-baseline-jlink",
+    "java-distroless",
+    "java-distroless-jlink",
+    "java-distroless-jlink-layered",
+    "java2-distroless-jlink",
+    "java2-distroless-jlink-layered",
+    "nginx-baseline",
+    "nginx-distroless",
+    "nodejs-baseline",
+    "nodejs-distroless-dynamic",
+    "python-baseline",
+    "python-distroless"
+  ],
+  "images": {
+    "go-baseline": {
+      "repository": "distroless-go-baseline",
+      "dockerfile": "apps/go/Dockerfile.baseline",
+      "context": "apps/go",
+      "identity_args": []
+    },
+    "go-distroless": {
+      "repository": "distroless-go-distroless",
+      "dockerfile": "apps/go/Dockerfile.distroless",
+      "context": "apps/go",
+      "identity_args": []
+    },
+    "java-baseline": {
+      "repository": "distroless-java-baseline",
+      "dockerfile": "apps/java/Dockerfile.baseline",
+      "context": "apps/java",
+      "identity_args": []
+    },
+    "java-baseline-jlink": {
+      "repository": "distroless-java-baseline-jlink",
+      "dockerfile": "apps/java/Dockerfile.baseline-jlink",
+      "context": "apps/java",
+      "identity_args": []
+    },
+    "java-distroless": {
+      "repository": "distroless-java-distroless",
+      "dockerfile": "apps/java/Dockerfile.distroless",
+      "context": "apps/java",
+      "identity_args": []
+    },
+    "java-distroless-jlink": {
+      "repository": "distroless-java-distroless-jlink",
+      "dockerfile": "apps/java/Dockerfile.distroless-jlink",
+      "context": "apps/java",
+      "identity_args": []
+    },
+    "java-distroless-jlink-layered": {
+      "repository": "distroless-java-distroless-jlink-layered",
+      "dockerfile": "apps/java/Dockerfile.distroless-jlink-layered",
+      "context": "apps/java",
+      "identity_args": []
+    },
+    "java2-distroless-jlink": {
+      "repository": "distroless-java2-distroless-jlink",
+      "dockerfile": "apps/java2/Dockerfile.distroless-jlink",
+      "context": "apps/java2",
+      "identity_args": []
+    },
+    "java2-distroless-jlink-layered": {
+      "repository": "distroless-java2-distroless-jlink-layered",
+      "dockerfile": "apps/java2/Dockerfile.distroless-jlink-layered",
+      "context": "apps/java2",
+      "identity_args": []
+    },
+    "nginx-baseline": {
+      "repository": "distroless-nginx-baseline",
+      "dockerfile": "apps/nginx/Dockerfile.baseline",
+      "context": "apps/nginx",
+      "identity_args": []
+    },
+    "nginx-distroless": {
+      "repository": "distroless-nginx-distroless",
+      "dockerfile": "apps/nginx/Dockerfile.distroless",
+      "context": "apps/nginx",
+      "identity_args": []
+    },
+    "nodejs-baseline": {
+      "repository": "distroless-nodejs-baseline",
+      "dockerfile": "apps/nodejs/Dockerfile.baseline",
+      "context": "apps/nodejs",
+      "identity_args": []
+    },
+    "nodejs-distroless-dynamic": {
+      "repository": "distroless-nodejs-distroless-dynamic",
+      "dockerfile": "apps/nodejs/Dockerfile.distroless-dynamic",
+      "context": "apps/nodejs",
+      "identity_args": []
+    },
+    "python-baseline": {
+      "repository": "distroless-python-baseline",
+      "dockerfile": "apps/python/Dockerfile.baseline",
+      "context": "apps/python",
+      "identity_args": []
+    },
+    "python-distroless": {
+      "repository": "distroless-python-distroless",
+      "dockerfile": "apps/python/Dockerfile.distroless",
+      "context": "apps/python",
+      "identity_args": []
+    }
+  }
+}
