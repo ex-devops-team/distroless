@@ -31,3 +31,6 @@ agent-workflows:
 check-agent-workflows:
 	$(PYTHON) $(SCRIPTS)/sync_agent_workflows.py --check
 	$(PYTHON) -m unittest discover -s tests -p test_agent_workflows.py -v
+
+# Local build/publication independent of GitHub Actions.
+include mk/images.mk
